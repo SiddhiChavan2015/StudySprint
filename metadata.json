@@ -1,0 +1,6 @@
+{
+  "name": "StudySprint",
+  "description": "Smart student productivity platform for managing subjects, assignments, 7-day study timetables, Pomodoro focus sessions, and progress analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

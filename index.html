@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudySprint — Plan Smart. Study Better. Achieve More.</title>
+    <meta
+      name="description"
+      content="Smart student productivity platform for managing subjects, assignments, 7-day study timetables, Pomodoro focus sessions, and progress analytics."
+    />
+    <meta property="og:title" content="StudySprint — Smart Student Productivity Platform" />
+    <meta
+      property="og:description"
+      content="Organize subjects, track assignment deadlines, build weighted 7-day study schedules, and monitor focus progress from one workspace."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Mobile sidebar backdrop -->
+      <div id="mobileBackdrop" class="mobile-backdrop" hidden></div>
+
+      <!-- Left Navigation Sidebar -->
+      <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+        <div class="sidebar-brand-row">
+          <a href="#dashboard" class="brand-lockup" data-action="navigate" data-view="dashboard">
+            <img src="./assets/logo.svg" alt="StudySprint logo" class="brand-logo" width="32" height="32" />
+            <span class="brand-name">StudySprint</span>
+          </a>
+          <button
+            type="button"
+            id="closeSidebarBtn"
+            class="icon-btn mobile-only"
+            aria-label="Close navigation menu"
+          ></button>
+        </div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+          <button type="button" class="nav-link active" data-action="navigate" data-view="dashboard">
+            <span class="nav-icon" data-icon="layout-dashboard"></span>
+            <span class="nav-label">Dashboard</span>
+          </button>
+          <button type="button" class="nav-link" data-action="navigate" data-view="subjects">
+            <span class="nav-icon" data-icon="book-open"></span>
+            <span class="nav-label">My Subjects</span>
+          </button>
+          <button type="button" class="nav-link" data-action="navigate" data-view="planner">
+            <span class="nav-icon" data-icon="calendar-clock"></span>
+            <span class="nav-label">Study Planner</span>
+          </button>
+          <button type="button" class="nav-link" data-action="navigate" data-view="tasks">
+            <span class="nav-icon" data-icon="check-square"></span>
+            <span class="nav-label">Tasks &amp; Assignments</span>
+          </button>
+          <button type="button" class="nav-link" data-action="navigate" data-view="timer">
+            <span class="nav-icon" data-icon="timer"></span>
+            <span class="nav-label">Focus Timer</span>
+            <span id="sidebarTimerReadout" class="nav-live-time tabular" hidden></span>
+          </button>
+          <button type="button" class="nav-link" data-action="navigate" data-view="analytics">
+            <span class="nav-icon" data-icon="bar-chart-3"></span>
+            <span class="nav-label">Progress &amp; Analytics</span>
+          </button>
+          <button type="button" class="nav-link" data-action="navigate" data-view="settings">
+            <span class="nav-icon" data-icon="settings"></span>
+            <span class="nav-label">Settings</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="streak-summary" id="sidebarStreak">
+            <span class="streak-icon" data-icon="flame"></span>
+            <span id="sidebarStreakText" class="tabular">0-day streak</span>
+          </div>
+          <button
+            type="button"
+            id="quickThemeToggle"
+            class="icon-btn"
+            data-action="toggle-theme"
+            aria-label="Toggle light and dark theme"
+            title="Switch theme"
+          ></button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Area -->
+      <div class="app-main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              id="openSidebarBtn"
+              class="icon-btn mobile-only"
+              aria-label="Open navigation menu"
+            ></button>
+            <div class="topbar-context">
+              <span id="topbarGreeting" class="topbar-greeting"></span>
+              <span class="topbar-sep" aria-hidden="true">·</span>
+              <span id="topbarDate" class="topbar-date"></span>
+              <span class="topbar-sep" aria-hidden="true">·</span>
+              <span id="topbarClock" class="topbar-clock tabular" aria-label="Current local time"></span>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <div class="search-wrap">
+              <span class="search-icon" data-icon="search"></span>
+              <input
+                type="search"
+                id="globalSearchInput"
+                class="search-input"
+                placeholder="Search subjects or tasks..."
+                autocomplete="off"
+                aria-label="Search subjects or tasks"
+              />
+              <div id="searchResultsPopover" class="popover search-popover" hidden></div>
+            </div>
+
+            <div class="popover-anchor">
+              <button
+                type="button"
+                id="notificationsBtn"
+                class="icon-btn topbar-icon-btn"
+                aria-label="Deadline notifications"
+                aria-expanded="false"
+              >
+                <span data-icon="bell"></span>
+                <span id="notificationsCount" class="notif-count tabular" hidden>0</span>
+              </button>
+              <div id="notificationsPopover" class="popover notifications-popover" hidden></div>
+            </div>
+
+            <button
+              type="button"
+              id="profileBtn"
+              class="profile-trigger"
+              data-action="navigate"
+              data-view="settings"
+              aria-label="Open profile and settings"
+            >
+              <span id="profileAvatar" class="profile-avatar">AR</span>
+              <span id="profileName" class="profile-name">Alex Rivera</span>
+            </button>
+          </div>
+        </header>
+
+        <main id="appView" class="workspace" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <!-- Reusable Form Modal -->
+    <div id="modalOverlay" class="modal-overlay" role="dialog" aria-modal="true" hidden>
+      <div id="modalDialog" class="modal-dialog"></div>
+    </div>
+
+    <!-- Reusable Confirmation Modal -->
+    <div id="confirmOverlay" class="modal-overlay" role="alertdialog" aria-modal="true" hidden>
+      <div class="modal-dialog modal-dialog-sm">
+        <div class="modal-header">
+          <h2 id="confirmTitle" class="modal-title">Confirm Action</h2>
+          <button type="button" class="icon-btn" data-action="close-confirm" aria-label="Close confirmation"></button>
+        </div>
+        <p id="confirmMessage" class="confirm-message"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-action="close-confirm">Cancel</button>
+          <button type="button" id="confirmProceedBtn" class="btn btn-danger">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
